@@ -1,0 +1,32 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Логи и временные данные
+*.log
+hw1/logs/*
+!hw1/logs/.gitkeep
+
+# Данные (решите сами — обычно CSV с данными не коммитят)
+hw1/data/*.csv
+hw1/data/*.txt
+!hw1/data/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

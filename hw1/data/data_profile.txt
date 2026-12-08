@@ -1,0 +1,41 @@
+======================================================================
+ПРОФИЛЬ ДАННЫХ SUPERSTORE (результат prepare_data.py)
+======================================================================
+Исходный файл:                       SampleSuperstore.csv
+Строк данных:                        9994
+Полных дублей строк:                 17   (различаем по sale_line_no)
+Ячеек с лишними пробелами (trim):    0
+Postal Code дополнено нулями:        449 строк
+Макс. знаков после запятой:          Sales=4, Profit=4, Discount=2
+Максимальные длины строк:            ship_mode=14/30, segment=11/30, country=13/60, city=17/100, state=20/50, region=7/30, category=15/50, sub_category=11/50
+
+Уникальные значения (ожидаемые размеры хабов):
+  ship_mode                    4
+  segment                      3
+  (category, sub_category)     17
+  (zip, city, state)           632
+  zip отдельно                 631
+  state                        49
+  region                       4
+
+ОЖИДАЕМЫЕ КОЛИЧЕСТВА СТРОК В ТАБЛИЦАХ dv.* ПОСЛЕ ЗАГРУЗКИ:
+  hub_sale            9994
+  hub_ship_mode       4
+  hub_segment         3
+  hub_product         17
+  hub_location        632
+  hub_state           49
+  hub_region          4
+  lnk_sale            9994
+  lnk_location_state  632
+  lnk_state_region    49
+  sat_sale            9994
+  sat_location        632
+
+КОНТРОЛЬНЫЕ СУММЫ (сравнить с результатом sql/06_checks.sql):
+  SUM(sales)          2297200.8603
+  SUM(profit)         286397.0217
+  SUM(quantity)       37873
+  SUM(discount)       1561.09
+
+ИТОГ: ошибок нет, данные готовы к загрузке.

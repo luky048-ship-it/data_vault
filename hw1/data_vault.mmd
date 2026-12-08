@@ -1,0 +1,103 @@
+erDiagram
+    hub_sale ||--|| lnk_sale : "identifies"
+    hub_ship_mode ||--o{ lnk_sale : "ships"
+    hub_segment ||--o{ lnk_sale : "groups"
+    hub_location ||--o{ lnk_sale : "locates"
+    hub_product ||--o{ lnk_sale : "classifies"
+
+    hub_location ||--o{ lnk_location_state : "located in"
+    hub_state ||--o{ lnk_location_state : "contains"
+    hub_state ||--o{ lnk_state_region : "belongs to"
+    hub_region ||--o{ lnk_state_region : "includes"
+
+    hub_sale ||--o{ sat_sale : "describes"
+    hub_location ||--o{ sat_location : "describes"
+
+    hub_sale {
+        char32 sale_hk PK
+        int sale_line_no "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_ship_mode {
+        char32 ship_mode_hk PK
+        varchar ship_mode "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_segment {
+        char32 segment_hk PK
+        varchar segment "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_product {
+        char32 product_hk PK
+        varchar category "business key"
+        varchar sub_category "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_location {
+        char32 location_hk PK
+        varchar postal_code "business key"
+        varchar city "business key"
+        varchar state "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_state {
+        char32 state_hk PK
+        varchar state "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+    hub_region {
+        char32 region_hk PK
+        varchar region "business key"
+        timestamp load_dts
+        varchar record_source
+    }
+
+    lnk_sale {
+        char32 sale_lnk_hk PK
+        char32 sale_hk FK
+        char32 ship_mode_hk FK
+        char32 segment_hk FK
+        char32 location_hk FK
+        char32 product_hk FK
+        timestamp load_dts
+        varchar record_source
+    }
+    lnk_location_state {
+        char32 location_state_lnk_hk PK
+        char32 location_hk FK
+        char32 state_hk FK
+        timestamp load_dts
+        varchar record_source
+    }
+    lnk_state_region {
+        char32 state_region_lnk_hk PK
+        char32 state_hk FK
+        char32 region_hk FK
+        timestamp load_dts
+        varchar record_source
+    }
+
+    sat_sale {
+        char32 sale_hk PK, FK
+        timestamp load_dts PK
+        varchar record_source
+        char32 hash_diff
+        numeric sales
+        smallint quantity
+        numeric discount
+        numeric profit
+    }
+    sat_location {
+        char32 location_hk PK, FK
+        timestamp load_dts PK
+        varchar record_source
+        char32 hash_diff
+        varchar country
+    }
